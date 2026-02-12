@@ -1,0 +1,98 @@
+@use "./patterns" as *;
+@import url('https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Nata Sans", sans-serif;
+    color: var(--text-color);
+    transition: all 0.2s ease;
+    outline: none;
+    scroll-behavior: smooth;
+
+    &:focus {
+        border-color: var(--quaternary-color) !important;
+        text-decoration-color: var(--quaternary-color) !important;
+    }
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    #app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        background-color: var(--primary-color);
+    }
+
+    header,
+    main,
+    footer {
+        padding: 1%;
+        width: 100%;
+    }
+
+    header,
+    footer {
+        @extend %centered-flex;
+        min-height: 7.5vh;
+        background-color: var(--secondary-color);
+    }
+
+    main {
+        min-height: 85vh;
+    }
+
+    input[type="text"],
+    input[type="range"],
+    button,
+    select {
+        padding: 0.5em;
+        min-height: 35px;
+        color: var(--text-color);
+    }
+
+    button {
+        border: 0.125em solid var(--primary-color);
+        background-color: var(--secondary-color);
+        min-width: 100px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-color);
+            color: var(--thirdly-color);
+        }
+
+        &:active {
+            background-color: var(--quaternary-color);
+        }
+    }
+
+    button {
+        border: 0.125em solid var(--primary-color);
+        background-color: var(--secondary-color);
+        min-width: 100px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-color);
+            color: var(--thirdly-color);
+        }
+
+        &:active {
+            background-color: var(--quaternary-color);
+        }
+    }
+}

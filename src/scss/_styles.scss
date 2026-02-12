@@ -1,0 +1,302 @@
+@use "./patterns" as *;
+
+header,
+footer {
+    text-align: center;
+}
+
+main {
+    @extend %centered-flex;
+
+    hr {
+        width: 100%;
+        border: 0.125em solid var(--primary-color);
+    }
+
+    section {
+        @extend %centered-flex, %rounded-all-edges;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 1%;
+        width: 100%;
+        height: 100%;
+        background-color: var(--thirdly-color);
+        overflow-y: auto;
+
+        h1,
+        h2 {
+            text-align: center;
+        }
+    }
+
+    .homepage-section {
+        h2 {
+            line-height: 1;
+        }
+
+        .test-description {
+            width: 100%;
+            padding: 1% 7.5%;
+
+            ul {
+                padding: 0 50px;
+            }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        #test-selection {
+            @extend %centered-flex;
+            flex-direction: column;
+            width: 100%;
+
+            .test-group {
+                @extend %centered-flex;
+                flex-direction: column;
+            }
+
+            .test-selector {
+                @extend %centered-flex;
+
+                .checkbox-container {
+                    position: relative;
+                    padding-left: 2em;
+                    user-select: none;
+                    color: var(--text-color);
+                    cursor: pointer;
+
+                    &:hover .custom-checkbox {
+                        border-color: var(--secondary-color);
+                    }
+
+                    input[type='checkbox'],
+                    .custom-checkbox {
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                    }
+
+                    input[type='checkbox'] {
+                        z-index: -1;
+
+                        &:checked~.custom-checkbox {
+                            background-color: var(--primary-color);
+
+                            &::after {
+                                content: "";
+                                position: absolute;
+                                left: 50%;
+                                top: 50%;
+                                width: 5px;
+                                height: 10px;
+                                border: solid var(--text-color);
+                                border-width: 0 0.125em 0.125em 0;
+                                transform: translate(-50%, -55%) rotate(45deg);
+                            }
+                        }
+
+                        &:focus~.custom-checkbox {
+                            border-color: var(--quaternary-color);
+                        }
+                    }
+
+                    .custom-checkbox {
+                        @extend %rounded-all-edges;
+                        height: 20px;
+                        width: 20px;
+                        background-color: var(--text-color);
+                        border: 0.125em solid var(--primary-color);
+                    }
+                }
+            }
+
+            select {
+                @extend %rounded-all-edges;
+                min-width: 100px;
+                text-align: center;
+                border: 0.125em solid var(--primary-color);
+                background-color: var(--text-color);
+                color: var(--primary-color);
+                cursor: pointer;
+
+                option {
+                    color: var(--primary-color);
+                    background-color: var(--text-color);
+
+                    &:nth-child(even) {
+                        background-color: var(--quaternary-color);
+                    }
+                }
+            }
+        }
+    }
+
+    .test-section {
+        .reaction-indicator {
+            @extend %centered-flex, %rounded-all-edges;
+            flex-direction: column;
+            width: 300px;
+            aspect-ratio: 2/1.25;
+            font-weight: 400;
+            font-size: larger;
+            cursor: pointer;
+        }
+
+        .color {
+            background-color: var(--quaternary-color);
+        }
+
+        .green {
+            background-color: yellowgreen;
+        }
+
+        .red {
+            background-color: crimson;
+        }
+
+        .finished {
+            background-color: var(--secondary-color);
+            cursor: not-allowed;
+        }
+
+        .results {
+            @extend %centered-flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .control-button {
+            display: none;
+        }
+
+        .visible {
+            display: initial;
+        }
+    }
+
+    .results-section {
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-color);
+
+        h1 {
+            color: var(--primary-color);
+        }
+
+        .summary-table {
+            margin: 0 auto 1.5rem auto;
+            border-collapse: collapse;
+            background-color: var(--quinary-color);
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+
+            tr:nth-child(even) {
+                background-color: var(--quaternary-color);
+            }
+
+            td {
+                padding: 0.75rem 1rem;
+                font-size: 1rem;
+                text-align: left;
+
+                &:first-child {
+                    font-weight: 600;
+                    color: var(--primary-color);
+                }
+
+                &:last-child {
+                    text-align: right;
+                    color: var(--secondary-color);
+                }
+            }
+        }
+
+        .conclusions {
+            background-color: var(--quinary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+
+            p {
+                color: var(--secondary-color);
+                margin: 0.5rem 0;
+            }
+
+            .advice {
+                font-style: italic;
+                color: var(--secondary-color);
+            }
+        }
+
+        .controls {
+            @extend %centered-flex;
+        }
+
+        .save-section {
+            @extend %centered-flex;
+            flex-direction: column;
+
+            input[type="text"] {
+                @extend %rounded-all-edges;
+                min-width: 250px;
+                border: 0.125em solid var(--primary-color);
+                background-color: var(--text-color);
+                color: var(--primary-color);
+
+                &::placeholder {
+                    color: var(--primary-color);
+                    opacity: 0.7;
+                }
+            }
+        }
+
+        .results-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar-bg {
+            background: #eee;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 0.5s ease-out;
+        }
+
+        .conclusions-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 5px solid #2196f3;
+            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 30px;
+
+            * {
+                color: var(--secondary-color);
+            }
+
+            h3 {
+                color: var(--primary-color);
+            }
+        }
+    }
+}
+
+@media(max-width:1024px) {
+    main {
+        flex-direction: column;
+    }
+}
