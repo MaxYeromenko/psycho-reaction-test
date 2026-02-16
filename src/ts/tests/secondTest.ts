@@ -77,7 +77,7 @@ export function runChoiceReactionTest(
         resultsContainer.appendChild(record);
 
         if (trials.length + errors < totalTrials) {
-            setTimeout(startTrial, 1000);
+            setTimeout(startTrial, 200);
         } else {
             document.removeEventListener("keydown", handleKey);
             const avg = trials.length > 0 ? trials.reduce((a, b) => a + b, 0) / trials.length : 0;

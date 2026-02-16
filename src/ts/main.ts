@@ -59,11 +59,11 @@ function startSelectedTests(t1 = false, t2 = false, t3 = false, s1 = 0, sType: '
 
     const runNext = () => {
         if (queue.length === 0) {
-            showResults(simpleAvg, choiceAvg, choiceErrors, timeAvgError, () => resetPage(), () => resetPage());
+            setTimeout(() => showResults(simpleAvg, choiceAvg, choiceErrors, timeAvgError, () => resetPage(), () => resetPage()), 1500);
             return;
         }
         const nextTask = queue.shift()!;
-        nextTask(runNext);
+        setTimeout(() => nextTask(runNext), 1500);
     };
 
     if (queue.length > 0) runNext();

@@ -65,7 +65,7 @@ export function runTimeEstimationTest(
             }
 
             if (trials.length < totalTrials) {
-                setTimeout(startTrial, 1000);
+                setTimeout(startTrial, 200);
             } else {
                 const avgError = trials.reduce((a, b) => a + b, 0) / trials.length;
                 indicator.className = "reaction-indicator color finished";

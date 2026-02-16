@@ -143,6 +143,10 @@ main {
             font-weight: 400;
             font-size: larger;
             cursor: pointer;
+
+            * {
+                text-align: center;
+            }
         }
 
         .color {

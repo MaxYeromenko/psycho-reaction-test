@@ -6,7 +6,6 @@ export function runSimpleReactionTest(
     onFinish: (avg: number) => void
 ) {
     const main = document.querySelector("main")!;
-    let waiting = false;
     let startTime = 0;
     let trials: number[] = [];
     const totalTrials = mode === 'feedback' ? 10 : 5;
@@ -28,6 +27,8 @@ export function runSimpleReactionTest(
 
     const playSound = () => {
         const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
         const osc = audioCtx.createOscillator();
         osc.connect(audioCtx.destination);
         osc.start();
@@ -35,7 +36,6 @@ export function runSimpleReactionTest(
     };
 
     const startTrial = () => {
-        waiting = false;
         indicator.className = "reaction-indicator color";
         indicator.textContent = "";
 
@@ -54,14 +54,11 @@ export function runSimpleReactionTest(
             }
 
             startTime = performance.now();
-            waiting = true;
+            window.addEventListener("mousedown", handleInput, { once: true });
         }, delay);
     };
 
     const handleInput = () => {
-        if (!waiting) return;
-        waiting = false;
-
         const reactionTime = performance.now() - startTime;
         trials.push(reactionTime);
 
@@ -70,13 +67,12 @@ export function runSimpleReactionTest(
         resultsContainer.appendChild(span);
 
         if (mode === 'feedback') {
-            currentDelay = Math.max(400, currentDelay - 200);
+            currentDelay = Math.max(400, currentDelay - 20);
         }
 
         if (trials.length < totalTrials) {
-            setTimeout(startTrial, 1000);
+            setTimeout(startTrial, 200);
         } else {
-            window.removeEventListener("mousedown", handleInput);
             const avg = trials.reduce((a, b) => a + b, 0) / trials.length;
             indicator.classList.add("finished");
             indicator.textContent = `Готово! Середній час: ${avg.toFixed(2)} мс`;
@@ -88,10 +84,6 @@ export function runSimpleReactionTest(
         indicator,
         resultText,
         3,
-        `Тип: ${type === 'light' ? 'Світло' : 'Звук'}. Режим: ${mode === 'optimal' ? 'Стандарт' : 'Динамічний'}.`,
-        () => {
-            window.addEventListener("mousedown", handleInput);
-            startTrial();
-        }
+        `Тип: ${type === 'light' ? 'Світло' : 'Звук'}. Режим: ${mode === 'optimal' ? 'Стандарт' : 'Динамічний'}.`, startTrial
     );
 }
